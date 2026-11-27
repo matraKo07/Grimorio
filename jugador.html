@@ -770,6 +770,7 @@ button,.gp button,.gp .gph button,summary,.gp summary{text-decoration:none!impor
 </style>
 </head>
 <body class="th-s">
+<style>.pgs .fabt{font-size:1.15rem;line-height:1.35}.pgs .il{font-size:1.05rem}</style>
 <main id="app"></main>
 <script>
 var DBURL='https://grimorio-botc-default-rtdb.europe-west1.firebasedatabase.app';
@@ -793,8 +794,13 @@ function view(){
  if(st.view==='ready'){b.className='th-s sc-'+sc;
   app.innerHTML="<div class='stage rv'><div class='pn'><h1>"+esc(st.name)+"</h1><p>Tu personaje ha llegado.<br>Mira solo tú.</p></div><button class='main' onclick='st.view=\"role\";view()'>Ver mi rol</button></div>";return;}
  if(st.view==='role'){b.className='th-s sc-'+sc+' rvw';
-  var hh=clean(st.card.html),bt="<button class='main' onclick='st.view=\"ready\";view()'>Ocultar mi rol</button>";
+  var hh=clean(st.card.html),ab=st.card.ab,bt=(ab&&(ab.a||ab.f&&ab.f.length)?"<button onclick='st.view=\"info\";view()'>Habilidad y fichas</button>":"")+"<button class='main' onclick='st.view=\"ready\";view()'>Ocultar mi rol</button>";
   app.innerHTML=/<\/div>\s*$/.test(hh)?hh.replace(/<\/div>\s*$/,bt+'</div>'):hh+"<div class='stage rv'>"+bt+"</div>";return;}
+ if(st.view==='info'){b.className='th-s sc-'+sc+' rvw';var ab=st.card.ab||{},h2="<div class='stage rv' style='justify-content:flex-start'><div class='plate' style='--c:#e3bd62'><div class='role' style='color:#f2ead4'>"+esc(ab.n||'')+"</div><div class='tm' style='color:#e3bd62'>Tu personaje</div></div><div class='pgs' style='width:100%;overflow-y:auto;flex:1;min-height:0'>";
+  if(ab.a)h2+="<div class='info'><div class='il'>Tu habilidad</div><div class='fabt'>"+esc(ab.a)+"</div></div>";
+  if(ab.h)h2+="<div class='info'><div class='il'>Cómo funciona</div><div class='fabt'>"+esc(ab.h)+"</div></div>";
+  if(ab.f&&ab.f.length)h2+="<div class='info'><div class='il'>Fichas de tu personaje</div><div class='fabt'>"+ab.f.map(esc).join(', ')+"</div><div class='fabt' style='font-size:.85em;opacity:.8;margin-top:6px'>Las coloca el narrador junto a tu ficha.</div></div>";
+  app.innerHTML=h2+"</div><button class='main' onclick='st.view=\"role\";view()'>Volver a mi rol</button></div>";return;}
 }
 function entrar(){var c=document.getElementById('cd').value.trim().toUpperCase(),n=document.getElementById('nb').value.trim();
  if(c.length!==4){st.err='El código tiene 4 letras o números.';st.codeIn=c;st.name=n;view();return;}
