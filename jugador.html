@@ -770,13 +770,14 @@ button,.gp button,.gp .gph button,summary,.gp summary{text-decoration:none!impor
 </style>
 </head>
 <body class="th-s">
-<style>.pgs .fabt{font-size:1.15rem;line-height:1.35}.pgs .il{font-size:1.05rem}</style>
+<style>.pgs{display:flex;flex-direction:column;align-items:center;gap:8px;box-sizing:border-box;padding:0 4px 110px}.pgs .info{box-sizing:border-box;width:100%;max-width:560px;margin:0 auto}.pgs .fabt{font-size:1.15rem;line-height:1.35}.pgs .il{font-size:1.05rem}</style>
 <main id="app"></main>
 <script>
 var DBURL='https://grimorio-botc-default-rtdb.europe-west1.firebasedatabase.app';
 var K='botc_jugador',st={code:'',pid:'',name:'',v:null,card:null,show:false,err:'',view:'join'};
 try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o){st.code=o.code||'';st.pid=o.pid||'';st.name=o.name||'';}}catch(e){}
 try{var q=new URLSearchParams(location.search).get('sala');if(q)st.codeIn=q.toUpperCase();}catch(e){}
+if(st.codeIn&&st.code&&st.codeIn!==st.code){st.code='';st.pid='';sv();}
 function sv(){try{localStorage.setItem(K,JSON.stringify({code:st.code,pid:st.pid,name:st.name}));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function fb(path,method,body){return fetch(DBURL+'/'+path+'.json',{method:method||'GET',body:body===undefined?undefined:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('error '+r.status);return r.json();});}
@@ -788,17 +789,18 @@ function rid(){var a='abcdefghijklmnopqrstuvwxyz0123456789',r='';for(var i=0;i<1
 function view(){
  var b=document.body,app=document.getElementById('app'),sc=(st.card&&st.card.sc)||'tb';
  if(st.view==='join'){b.className='th-s sc-'+sc;
-  app.innerHTML="<div class='stage'><h1 class='sr'>Grimorio</h1><div class='card'><h2>Entrar en la partida</h2><label for='cd'>Código de la sala</label><input id='cd' maxlength='4' autocapitalize='characters' autocomplete='off' style='width:100%;text-transform:uppercase;text-align:center;font-size:1.6rem' value='"+esc(st.codeIn||st.code||'')+"'><label for='nb'>Tu nombre</label><input id='nb' autocomplete='off' style='width:100%;text-align:center;font-size:1.3rem' value='"+esc(st.name||'')+"'><p style='height:8px'></p><button class='main' style='width:100%' onclick='entrar()'>Entrar</button><p class='err'>"+esc(st.err)+"</p></div></div>";return;}
+  app.innerHTML="<div class='stage'><h1 class='sr'>Grimorio</h1><div class='card'><h2>Entrar en la partida</h2><label for='cd'>Código de la sala</label><input id='cd' maxlength='4' autocapitalize='characters' autocomplete='off' style='width:100%;text-transform:uppercase;text-align:center;font-size:1.6rem' value='"+esc(st.codeIn||st.code||'')+"'><label for='nb'>Tu nombre</label><input id='nb' autocomplete='off' style='width:100%;text-align:center;font-size:1.3rem' value='"+esc(st.name||'')+"'><p style='height:8px'></p><button class='main' style='width:100%' onclick='entrar()'>Entrar</button><p class='err'>"+esc(st.err)+"</p></div><p class='sub'>Versión 7.43</p></div>";return;}
  if(st.view==='wait'){b.className='th-s sc-'+sc;
   app.innerHTML="<div class='stage'><h1 class='sr'>Grimorio</h1><div class='card'><h2>"+esc(st.name)+"</h2><p class='sub'>Estás en la sala "+esc(st.code)+".</p><p style='text-align:center'>Esperando a que el narrador reparta los personajes…</p></div><p><button style='width:100%' onclick='salir()'>Salir de la sala</button></p><p class='err'>"+esc(st.err)+"</p></div>";return;}
  if(st.view==='ready'){b.className='th-s sc-'+sc;
-  app.innerHTML="<div class='stage rv'><div class='pn'><h1>"+esc(st.name)+"</h1><p>Tu personaje ha llegado.<br>Mira solo tú.</p></div><button class='main' onclick='st.view=\"role\";view()'>Ver mi rol</button></div>";return;}
+  app.innerHTML="<div class='stage rv'><div class='pn'><h1>"+esc(st.name)+"</h1><p>Tu personaje ha llegado.<br>Mira solo tú.</p></div><button onclick='salir()'>Salir de la sala</button><button class='main' onclick='st.view=\"role\";view()'>Ver mi rol</button></div>";return;}
  if(st.view==='role'){b.className='th-s sc-'+sc+' rvw';
   var hh=clean(st.card.html),ab=st.card.ab,bt=(ab&&(ab.a||ab.f&&ab.f.length)?"<button onclick='st.view=\"info\";view()'>Habilidad y fichas</button>":"")+"<button class='main' onclick='st.view=\"ready\";view()'>Ocultar mi rol</button>";
   app.innerHTML=/<\/div>\s*$/.test(hh)?hh.replace(/<\/div>\s*$/,bt+'</div>'):hh+"<div class='stage rv'>"+bt+"</div>";return;}
  if(st.view==='info'){b.className='th-s sc-'+sc+' rvw';var ab=st.card.ab||{},h2="<div class='stage rv' style='justify-content:flex-start'><div class='plate' style='--c:#e3bd62'><div class='role' style='color:#f2ead4'>"+esc(ab.n||'')+"</div><div class='tm' style='color:#e3bd62'>Tu personaje</div></div><div class='pgs' style='width:100%;overflow-y:auto;flex:1;min-height:0'>";
   if(ab.a)h2+="<div class='info'><div class='il'>Tu habilidad</div><div class='fabt'>"+esc(ab.a)+"</div></div>";
   if(ab.h)h2+="<div class='info'><div class='il'>Cómo funciona</div><div class='fabt'>"+esc(ab.h)+"</div></div>";
+  if(/envenen|borrach/i.test((ab.a||'')+' '+(ab.h||'')+' '+((ab.f||[]).join(' '))))h2+="<div class='info'><div class='il'>Veneno y borrachera</div><div class='fabt'>Un jugador envenenado o borracho tiene la habilidad anulada: no funciona, aunque él no lo sabe. El narrador hace como si la usara y puede darle información falsa. Si era una habilidad de un solo uso y la intentó así, se gasta.</div></div>";
   if(ab.f&&ab.f.length)h2+="<div class='info'><div class='il'>Fichas de tu personaje</div><div class='fabt'>"+ab.f.map(esc).join(', ')+"</div><div class='fabt' style='font-size:.85em;opacity:.8;margin-top:6px'>Las coloca el narrador junto a tu ficha.</div></div>";
   app.innerHTML=h2+"</div><button class='main' onclick='st.view=\"role\";view()'>Volver a mi rol</button></div>";return;}
 }
