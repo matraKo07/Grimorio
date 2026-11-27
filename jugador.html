@@ -686,8 +686,6 @@ button.glow{animation:gbp 1.6s ease-in-out infinite}
 .gp .gk.gi{background:#5a2f8f;color:#f1e4ff;border:1px solid #b896ea}
 .gp .gk.ga{background:#e3bd62;color:#2a1744;border:1px solid #fff0b8}
 
-
-@media (max-height:700px){.rv .info .fabt,.rv .info li{font-size:.95rem;line-height:1.22}}
 </style>
 <style id="v710">
 .gp .gph .gpa{display:flex;gap:6px;align-items:center}
@@ -791,7 +789,7 @@ function rid(){var a='abcdefghijklmnopqrstuvwxyz0123456789',r='';for(var i=0;i<1
 function view(){
  var b=document.body,app=document.getElementById('app'),sc=(st.card&&st.card.sc)||'tb';
  if(st.view==='join'){b.className='th-s sc-'+sc;
-  app.innerHTML="<div class='stage'><h1 class='sr'>Grimorio</h1><div class='card'><h2>Entrar en la partida</h2><label for='cd'>Código de la sala</label><input id='cd' maxlength='4' autocapitalize='characters' autocomplete='off' style='width:100%;text-transform:uppercase;text-align:center;font-size:1.6rem' value='"+esc(st.codeIn||st.code||'')+"'><label for='nb'>Tu nombre</label><input id='nb' autocomplete='off' style='width:100%;text-align:center;font-size:1.3rem' value='"+esc(st.name||'')+"'><p style='height:8px'></p><button class='main' style='width:100%' onclick='entrar()'>Entrar</button><p class='err'>"+esc(st.err)+"</p></div><p class='sub'>Versión 7.45</p></div>";return;}
+  app.innerHTML="<div class='stage'><h1 class='sr'>Grimorio</h1><div class='card'><h2>Entrar en la partida</h2><label for='cd'>Código de la sala</label><input id='cd' maxlength='4' autocapitalize='characters' autocomplete='off' style='width:100%;text-transform:uppercase;text-align:center;font-size:1.6rem' value='"+esc(st.codeIn||st.code||'')+"'><label for='nb'>Tu nombre</label><input id='nb' autocomplete='off' style='width:100%;text-align:center;font-size:1.3rem' value='"+esc(st.name||'')+"'><p style='height:8px'></p><button class='main' style='width:100%' onclick='entrar()'>Entrar</button><p class='err'>"+esc(st.err)+"</p></div><p class='sub'>Versión 7.46</p></div>";return;}
  if(st.view==='wait'){b.className='th-s sc-'+sc;
   app.innerHTML="<div class='stage'><h1 class='sr'>Grimorio</h1><div class='card'><h2>"+esc(st.name)+"</h2><p class='sub'>Estás en la sala "+esc(st.code)+".</p><p style='text-align:center'>Esperando a que el narrador reparta los personajes…</p></div><p><button style='width:100%' onclick='salir()'>Salir de la sala</button></p><p class='err'>"+esc(st.err)+"</p></div>";return;}
  if(st.view==='ready'){b.className='th-s sc-'+sc;
@@ -801,15 +799,19 @@ function view(){
   app.innerHTML=/<\/div>\s*$/.test(hh)?hh.replace(/<\/div>\s*$/,bt+'</div>'):hh+"<div class='stage rv'>"+bt+"</div>";return;}
  if(st.view==='info'){b.className='th-s sc-'+sc+' rvw';var ab=st.card.ab||{},h2="<div class='stage rv' style='justify-content:flex-start'><div class='plate' style='--c:#e3bd62'><div class='role' style='color:#f2ead4'>"+esc(ab.n||'')+"</div><div class='tm' style='color:#e3bd62'>Tu personaje</div></div><div class='pgs' style='width:100%;overflow-y:auto;flex:1;min-height:0'>";
   function bx(t,x){return x?"<div class='info'><div class='il'>"+t+"</div><div class='fabt'>"+esc(x)+"</div></div>":"";}
-  function rl(s){return "<ul style='text-align:left;margin:2px 0 0;padding-left:1.1em'>"+String(s).split('|').map(function(x){return "<li style='margin:2px 0'>"+esc(x)+"</li>";}).join('')+"</ul>";}
-  var fi=(ab.f&&ab.f.length)?"<div class='info'><div class='il'>Tus fichas de recordatorio</div><div class='fabt'>"+ab.f.map(esc).join(', ')+"</div></div>":"";
-  if(ab.r){h2+="<div class='info'><div class='il'>Tu habilidad</div><div class='fabt'>"+esc(ab.a)+"</div><div class='il' style='margin-top:10px'>Recuerda</div>"+rl(ab.r)+"</div>"+fi;}
+  function rl(s){return "<ul style='text-align:left;margin:2px 0 0;padding-left:1.1em'>"+String(s).split('|').map(function(x){return "<li style='margin:3px 0'>"+esc(x)+"</li>";}).join('')+"</ul>";}
+  var fi=(ab.f&&ab.f.length)?"<div class='info'><div class='il' style='font-size:.85em'>Tus fichas de recordatorio</div><div class='fabt' style='font-size:1em'>"+ab.f.map(esc).join(', ')+"</div></div>":"";
+  if(ab.r){var L2="<div class='il' style='font-size:.8em;margin-top:9px'>";h2+="<div class='info'><div class='il' style='font-size:.8em'>Tu habilidad</div><div class='fabt' style='font-size:1em'>"+esc(ab.a)+"</div>"+L2+"Recuerda</div>"+rl(ab.r)+(ab.e?L2+"Ejemplo</div><div class='fabt' style='font-weight:400;font-size:1em'>"+esc(ab.e)+"</div>":"")+"</div>"+fi;}
   else{h2+=bx('Tu habilidad',ab.a);
   if(ab.q){h2+=bx('Qué tienes que hacer',ab.q)+bx('Ten en cuenta',ab.t)+bx('Ejemplo',ab.e);}else h2+=bx('Cómo funciona',ab.h);
   if(/envenen|borrach/i.test((ab.a||'')+' '+(ab.q||ab.h||'')+' '+((ab.f||[]).join(' ')))&&!/anulad|falsa/i.test(ab.t||''))h2+="<div class='info'><div class='il'>Veneno y borrachera</div><div class='fabt'>Un jugador envenenado o borracho tiene la habilidad anulada: no funciona, aunque él no lo sabe. El narrador hace como si la usara y puede darle información falsa. Si era una habilidad de un solo uso y la intentó así, se gasta.</div></div>";
   h2+=fi;}
-  app.innerHTML=h2+"</div><button class='main' onclick='st.view=\"role\";view()'>Volver a mi rol</button></div>";return;}
+  app.innerHTML=h2+"</div><button class='main' onclick='st.view=\"role\";view()'>Volver a mi rol</button></div>";if(ab.r)fitInfo();return;}
 }
+function fitInfo(){var p=document.querySelector('.pgs');if(!p)return;p.style.paddingBottom='6px';var c=p.querySelectorAll('.info');
+ function ap(f){for(var i=0;i<c.length;i++)c[i].style.fontSize=f+'rem';}
+ for(var f=1.7;f>=0.9;f-=0.02){ap(f);if(p.scrollHeight<=p.clientHeight+1)break;}}
+window.addEventListener('resize',function(){if(st.view==='info'&&st.card&&st.card.ab&&st.card.ab.r)fitInfo();});
 function entrar(){var c=document.getElementById('cd').value.trim().toUpperCase(),n=document.getElementById('nb').value.trim();
  if(c.length!==4){st.err='El código tiene 4 letras o números.';st.codeIn=c;st.name=n;view();return;}
  if(!n){st.err='Escribe tu nombre.';st.codeIn=c;view();return;}
